@@ -49,6 +49,7 @@
 #include <mrpt/viz/CEllipsoid3D.h>
 #include <mrpt/viz/CGridPlaneXY.h>
 #include <mrpt/viz/CPointCloud.h>
+#include <mrpt/viz/CSetOfObjects.h>
 #include <mrpt/viz/CSetOfLines.h>
 #include <mrpt/viz/Scene.h>
 

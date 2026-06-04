@@ -260,7 +260,7 @@ void gui_handler_images(
 
   const auto imgW        = static_cast<int>(imgToShow.getWidth());
   const auto imgH        = static_cast<int>(imgToShow.getHeight());
-  const int  imgChannels = imgToShow.channelCount();
+  const int  imgChannels = static_cast<int>(imgToShow.channels());
 
   auto lck = mrpt::lockHelper(glControl->scene_mtx);
   glControl->scene->getViewport()->setImageView(imgToShow);
@@ -1011,7 +1011,7 @@ void MolaViz::initialize(const Yaml& c)
 {
   MRPT_START
 
-  auto cfg = c["params"];
+  mrpt::containers::yaml cfg = c["params"];
   MRPT_LOG_DEBUG_STREAM("Loading these params:\n" << cfg);
 
   YAML_LOAD_MEMBER_OPT(max_console_lines, unsigned int);
@@ -1906,7 +1906,7 @@ std::future<bool> MolaViz::update_viewport_camera_orthographic(
         auto topWin = windows_.at(parentWindow).win;
         ASSERT_(topWin);
         ASSERT_(topWin->background_scene);
-        topWin->camera().setCameraProjective(!orthographic);
+        topWin->camera().setProjectiveModel(!orthographic);
         return true;
       });
 

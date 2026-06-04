@@ -385,12 +385,12 @@ void MolaVizImGuiCore::render_background_scene(PerWindowData& wd)
 
   if (wd.cam_dirty)
   {
-    auto& cam = wd.background_scene_view->camera();
-    cam.setAzimuthDegrees(wd.cam_azimuth_deg);
-    cam.setElevationDegrees(wd.cam_elevation_deg);
-    cam.setZoomDistance(wd.cam_zoom);
-    cam.setPointingAt(wd.cam_look_at[0], wd.cam_look_at[1], wd.cam_look_at[2]);
-    cam.setProjectiveModel(!wd.cam_orthographic);
+    auto& ctrl = wd.background_scene_view->cameraController;
+    ctrl.setAzimuthDegrees(wd.cam_azimuth_deg);
+    ctrl.setElevationDegrees(wd.cam_elevation_deg);
+    ctrl.setZoomDistance(wd.cam_zoom);
+    ctrl.setCameraPointing(wd.cam_look_at[0], wd.cam_look_at[1], wd.cam_look_at[2]);
+    ctrl.setProjectiveModel(!wd.cam_orthographic);
     wd.cam_dirty = false;
   }
 
@@ -411,13 +411,13 @@ void MolaVizImGuiCore::render_background_scene(PerWindowData& wd)
     }
     wd.background_scene_view->render();
 
-    const auto& cam      = wd.background_scene_view->camera();
-    wd.cam_azimuth_deg   = cam.getAzimuthDegrees();
-    wd.cam_elevation_deg = cam.getElevationDegrees();
-    wd.cam_zoom          = cam.getZoomDistance();
-    wd.cam_look_at[0]    = cam.getPointingAtX();
-    wd.cam_look_at[1]    = cam.getPointingAtY();
-    wd.cam_look_at[2]    = cam.getPointingAtZ();
+    const auto& ctrl     = wd.background_scene_view->cameraController;
+    wd.cam_azimuth_deg   = ctrl.getAzimuthDegrees();
+    wd.cam_elevation_deg = ctrl.getElevationDegrees();
+    wd.cam_zoom          = ctrl.getZoomDistance();
+    wd.cam_look_at[0]    = ctrl.getCameraPointingX();
+    wd.cam_look_at[1]    = ctrl.getCameraPointingY();
+    wd.cam_look_at[2]    = ctrl.getCameraPointingZ();
   }
   ImGui::End();
 }

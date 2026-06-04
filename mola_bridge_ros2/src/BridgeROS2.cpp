@@ -57,7 +57,7 @@
 #include <mrpt/ros2bridge/ros_to_mrpt_obs.h>
 #endif
 
-#if MRPT_VERSION < 0x030000  // Support deprecated classes for mrpt < 3.0.0
+#if MRPT_VERSION < 0x021400  // Support deprecated classes for mrpt < 2.20.0 (mrpt2 branch)
 #include <mrpt/maps/CPointsMapXYZI.h>
 #include <mrpt/maps/CPointsMapXYZIRT.h>
 #endif
@@ -230,7 +230,7 @@ void BridgeROS2::ros_node_thread_main(Yaml cfg)
     if (cfg.has("ros_args"))
     {
       ASSERT_(cfg["ros_args"].isSequence());
-      for (const auto& p : cfg["ros_args"].asSequenceRange())
+      for (const auto& p : cfg["ros_args"].asSequence())
       {
         rosArgs.push_back(p.as<std::string>());
       }
@@ -396,7 +396,7 @@ void BridgeROS2::initialize_rds(const Yaml& c)
 
   // Mandatory parameters:
   ENSURE_YAML_ENTRY_EXISTS(c, "params");
-  const auto cfg = c["params"];
+  const mrpt::containers::yaml cfg = c["params"];
 
   std::stringstream ss;
   cfg.printAsYAML(ss);
@@ -422,7 +422,7 @@ void BridgeROS2::initialize_rds(const Yaml& c)
   if (cfg.has("base_footprint_to_base_link_tf"))
   {
     ASSERT_(cfg["base_footprint_to_base_link_tf"].isSequence());
-    ASSERT_EQUAL_(cfg["base_footprint_to_base_link_tf"].asSequenceRange().size(), 6UL);
+    ASSERT_EQUAL_(cfg["base_footprint_to_base_link_tf"].asSequence().size(), 6UL);
 
     // Format: "[x y z yaw pitch roll]" (meters & degrees)
     auto poseSeq = cfg["base_footprint_to_base_link_tf"].toStdVector<double>();
@@ -1106,7 +1106,7 @@ void BridgeROS2::internalOn(
     {
       mrpt::ros2bridge::toROS(*xyzgen, msg_header, msg_pts);
     }
-#if MRPT_VERSION < 0x030000  // older than v3.0.0, support deprecated classes
+#if MRPT_VERSION < 0x021400  // older than 2.20.0 (mrpt2 branch), support deprecated classes
     else if (const auto* xyzIRT =
                  dynamic_cast<const mrpt::maps::CPointsMapXYZIRT*>(obs.pointcloud.get());
              xyzIRT)
@@ -1708,10 +1708,9 @@ void BridgeROS2::publishLocalizationTf(const LocalizationSourceBase::Localizatio
       // Skip publishing entirely: broadcasting a default-constructed
       // TransformStamped here would inject empty frame_ids into every
       // subscriber's tf2 buffer (TF_NO_FRAME_ID / TF_SELF_TRANSFORM spam).
-      MRPT_LOG_THROTTLE_ERROR_STREAM(
-          5.0, "publish_localization_following_rep105=true but could not resolve tf '"
-                   << params_.odom_frame << "' -> '" << l.child_frame << "' at scan stamp ("
-                   << ex.what() << "); skipping TF publish.");
+      MRPT_LOG_THROTTLE_ERROR_FMT(
+          5.0, "publish_localization_following_rep105=true but could not resolve tf '%s' -> '%s' at scan stamp (%s); skipping TF publish.",
+          params_.odom_frame.c_str(), l.child_frame.c_str(), ex.what());
       return;
     }
 
@@ -1939,7 +1938,8 @@ void BridgeROS2::timerPubMapLayer(const std::string& layerName, const MapSourceB
   // Is it a CVoxelMap?
   else if (auto vox = std::dynamic_pointer_cast<const mrpt::maps::CVoxelMap>(mu.map); vox)
   {
-    mrpt::maps::CSimplePointsMap::Ptr pm = vox->getOccupiedVoxels();
+    mrpt::maps::CSimplePointsMap::Ptr pm =
+        std::const_pointer_cast<mrpt::maps::CSimplePointsMap>(vox->getOccupiedVoxels());
     if (pm)
     {
       mrpt::obs::CObservationPointCloud obs;
@@ -2282,9 +2282,9 @@ void BridgeROS2::publishDiagnostics()
       }
       else
       {
-        MRPT_LOG_THROTTLE_WARN_STREAM(
-            10.0, "Do not know how to publish diagnostic message named '" << topic
-                                                                          << "' of unknown type.");
+        MRPT_LOG_THROTTLE_WARN_FMT(
+            10.0, "Do not know how to publish diagnostic message named '%s' of unknown type.",
+            topic.c_str());
       }
 
     }  // fof each diagnostics message
@@ -2311,8 +2311,9 @@ void BridgeROS2::publishDiagnostics()
       }
       catch (const std::exception& e)
       {
-        MRPT_LOG_THROTTLE_WARN_STREAM(
-            5.0, "Exception in DiagnosticsProvider::getDiagnostics(): " << e.what());
+        MRPT_LOG_THROTTLE_WARN_FMT(
+            5.0, "Exception in DiagnosticsProvider::getDiagnostics(): %s",
+            e.what());
         continue;
       }
 

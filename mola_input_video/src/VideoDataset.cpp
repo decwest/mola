@@ -67,7 +67,7 @@ void VideoDataset::initialize_rds(const Yaml& params)
 {
   using std::string_literals::operator""s;
 
-  const auto cfg = params["params"];
+  const mrpt::containers::yaml cfg = params["params"];
 
   const std::string mode_str = cfg["input_mode"].as<std::string>();
   YAML_LOAD_MEMBER_OPT(image_publish_rate, double);

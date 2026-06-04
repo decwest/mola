@@ -16,6 +16,7 @@
   <depend>mrpt_opengl</depend>
   <depend>mrpt_obs</depend>
   <depend>mrpt_gui</depend>
+  <depend>mrpt_imgui</depend>
   <depend>mrpt_viz</depend>
 
   <depend>libglfw3-dev</depend>

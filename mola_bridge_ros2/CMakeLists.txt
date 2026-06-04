@@ -22,6 +22,14 @@ if(NOT mrpt_libros_bridge_FOUND)
     "dependency mrpt_libros_bridge. Set mrpt_libros_bridge_DIR to enable it.")
   return()
 endif()
+# Ensure we use the workspace mrpt-ros2bridge, not the system one from Jazzy:
+if(mrpt_libros_bridge_DIR)
+  get_filename_component(_mrpt_bridge_root "${mrpt_libros_bridge_DIR}" DIRECTORY)
+  get_filename_component(_mrpt_bridge_root "${_mrpt_bridge_root}" DIRECTORY)
+  get_filename_component(_mrpt_bridge_root "${_mrpt_bridge_root}" DIRECTORY)
+  set(mrpt-ros2bridge_DIR "${_mrpt_bridge_root}/lib/cmake/mrpt-ros2bridge" CACHE PATH "" FORCE)
+endif()
+find_package(mrpt-ros2bridge REQUIRED)  # for mrpt::ros2bridge alias
 
 # MOLA core dependencies:
 # MOLA CMake scripts: "mola_xxx()"
@@ -49,6 +57,21 @@ mola_find_package_or_return(mrpt_nav_interfaces)
 # define lib:
 file(GLOB_RECURSE LIB_SRCS src/*.cpp src/*.h)
 file(GLOB_RECURSE LIB_PUBLIC_HDRS include/*.h)
+
+# Make sure workspace mrpt includes come before Jazzy's to avoid picking up
+# mrpt2 headers from the system install.
+# Use hardcoded paths since generator expressions are evaluated too late for
+# include_directories(BEFORE SYSTEM ...) to take effect.
+get_target_property(_mrpt_bridge_incs mrpt_libros_bridge::mrpt_libros_bridge INTERFACE_INCLUDE_DIRECTORIES)
+get_target_property(_mrpt_maps_incs mrpt::mrpt_maps INTERFACE_INCLUDE_DIRECTORIES)
+get_target_property(_mrpt_obs_incs mrpt::mrpt_obs INTERFACE_INCLUDE_DIRECTORIES)
+get_target_property(_mrpt_core_incs mrpt::mrpt_core INTERFACE_INCLUDE_DIRECTORIES)
+include_directories(BEFORE SYSTEM
+  ${_mrpt_bridge_incs}
+  ${_mrpt_maps_incs}
+  ${_mrpt_obs_incs}
+  ${_mrpt_core_incs}
+)
 
 # This adds non-ROS deps. The rest are handled below with ament_target_dependencies()
 mola_add_library(

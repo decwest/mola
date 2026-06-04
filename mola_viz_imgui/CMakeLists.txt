@@ -19,6 +19,7 @@ find_package(mrpt_opengl  REQUIRED)
 find_package(mrpt_obs     REQUIRED)
 find_package(mrpt_gui     REQUIRED)
 find_package(mrpt_viz     REQUIRED)
+find_package(mrpt_imgui   REQUIRED)
 find_mola_package(mola_kernel)
 
 # GLFW is needed explicitly for our own GLFW window management.
@@ -58,7 +59,8 @@ mola_add_library(
     mrpt::mrpt_obs
     mrpt::mrpt_viz
     OpenGL::GL
-    mrpt::mrpt_gui          # public header includes mrpt/imgui/CImGuiSceneView.h
+    mrpt::mrpt_gui
+    mrpt::mrpt_imgui          # public header includes mrpt/imgui/CImGuiSceneView.h
   PRIVATE_LINK_LIBRARIES
     imgui::imgui
   CMAKE_DEPENDENCIES
@@ -67,6 +69,7 @@ mola_add_library(
     mrpt_maps
     mrpt_obs
     mrpt_gui
+    mrpt_imgui
     mrpt_viz
 )
 

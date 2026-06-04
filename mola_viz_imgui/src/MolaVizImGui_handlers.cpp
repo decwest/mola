@@ -22,7 +22,7 @@
 #include <GLFW/glfw3.h>
 #include <mola_viz_imgui/MolaVizImGuiCore.h>
 #include <mrpt/imgui/CImGuiSceneView.h>
-#include <mrpt/maps/CColouredPointsMap.h>
+#include <mrpt/maps/CSimplePointsMap.h>
 #include <mrpt/maps/CSimplePointsMap.h>
 #include <mrpt/obs/CObservation2DRangeScan.h>
 #include <mrpt/obs/CObservation3DRangeScan.h>
@@ -200,7 +200,7 @@ void handler_images(
 
     const auto imgW = static_cast<int>(imgToShow.getWidth());
     const auto imgH = static_cast<int>(imgToShow.getHeight());
-    ImGui::Text("Size: %dx%dx%d", imgW, imgH, imgToShow.channelCount());
+    ImGui::Text("Size: %dx%dx%d", imgW, imgH, static_cast<int>(imgToShow.channels()));
 
     // Drain stale GL errors before MRPT rendering:
     drain_gl_errors();
@@ -284,9 +284,9 @@ void handler_point_cloud(
     scene->insert(st.glCornerSensor);
     st.sceneView.setScene(scene);
     st.sceneView.setBackgroundColor(0.15f, 0.15f, 0.18f);
-    st.sceneView.camera().setZoomDistance(20.0f);
-    st.sceneView.camera().setAzimuthDegrees(-140.0f);
-    st.sceneView.camera().setElevationDegrees(30.0f);
+    st.sceneView.cameraController.setZoomDistance(20.0f);
+    st.sceneView.cameraController.setAzimuthDegrees(-140.0f);
+    st.sceneView.cameraController.setElevationDegrees(30.0f);
     st.initialized = true;
   }
 
@@ -354,11 +354,10 @@ void handler_point_cloud(
       {
         mrpt::obs::T3DPointsProjectionParams pp;
         pp.takeIntoAccountSensorPoseOnRobot = true;
-        auto pointMapCol                    = mrpt::maps::CColouredPointsMap::Create();
-        pointMapCol->colorScheme.scheme     = mrpt::maps::CColouredPointsMap::cmFromIntensityImage;
-        obj3D->unprojectInto(*pointMapCol, pp);
-        st.glPc->loadFromPointsMap(pointMapCol.get());
-        color_from_z = false;
+        // mrpt3: CColouredPointsMap removed; use CSimplePointsMap as fallback
+        mrpt::maps::CSimplePointsMap pointMap;
+        obj3D->unprojectInto(pointMap, pp);
+        st.glPc->loadFromPointsMap(&pointMap);
       }
       else if (obj3D->hasRangeImage)
       {

@@ -52,7 +52,7 @@ void RawlogDataset::initialize_rds(const Yaml& c)
 
   // Mandatory parameters:
   ENSURE_YAML_ENTRY_EXISTS(c, "params");
-  auto cfg = c["params"];
+  mrpt::containers::yaml cfg = c["params"];
   MRPT_LOG_DEBUG_STREAM("Initializing with these params:\n" << cfg);
 
   YAML_LOAD_MEMBER_REQ(rawlog_filename, std::string);
@@ -298,7 +298,8 @@ mrpt::obs::CSensoryFrame::Ptr RawlogDataset::datasetGetObservations(size_t times
     last_used_tim_index_ = timestep;
   }
 
-  const auto obj = rawlog_entire_.getAsGeneric(timestep);
+  auto objConst = rawlog_entire_.getAsGeneric(timestep);
+  auto obj      = std::const_pointer_cast<mrpt::serialization::CSerializable>(objConst);
 
   auto sfRet = mrpt::obs::CSensoryFrame::Create();
 

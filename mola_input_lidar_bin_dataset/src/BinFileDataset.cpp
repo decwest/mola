@@ -77,7 +77,7 @@ void BinFileDataset::initialize_rds(const mrpt::containers::yaml& params)
 
   // Mandatory parameters:
   ENSURE_YAML_ENTRY_EXISTS(params, "params");
-  auto cfg = params["params"];
+  mrpt::containers::yaml cfg = params["params"];
 
   // 1. Get parameters: 'path' (required) and 'rate_hz' (optional)
   YAML_LOAD_MEMBER_REQ(bin_dir, std::string);

@@ -123,7 +123,7 @@ void MolaVizImGui::initialize(const Yaml& c)
     }
   }
 
-  auto cfg = c["params"];
+  mrpt::containers::yaml cfg = c["params"];
   MRPT_LOG_DEBUG_STREAM("MolaVizImGui: loading params:\n" << cfg);
 
   core_ptr_->max_console_lines_ =

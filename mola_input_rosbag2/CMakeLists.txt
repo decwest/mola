@@ -18,6 +18,14 @@ find_package(mola_common REQUIRED)
 # find dependencies:
 find_package(mrpt_obs REQUIRED)
 find_package(mrpt_libros_bridge REQUIRED)
+# Ensure we use the workspace mrpt-ros2bridge, not the system one from Jazzy:
+if(mrpt_libros_bridge_DIR)
+  get_filename_component(_mrpt_bridge_root "${mrpt_libros_bridge_DIR}" DIRECTORY)
+  get_filename_component(_mrpt_bridge_root "${_mrpt_bridge_root}" DIRECTORY)
+  get_filename_component(_mrpt_bridge_root "${_mrpt_bridge_root}" DIRECTORY)
+  set(mrpt-ros2bridge_DIR "${_mrpt_bridge_root}/lib/cmake/mrpt-ros2bridge" CACHE PATH "" FORCE)
+endif()
+find_package(mrpt-ros2bridge REQUIRED)  # for mrpt::ros2bridge alias
 
 find_package(tf2_ros REQUIRED)
 find_package(nav_msgs REQUIRED)
@@ -34,6 +42,12 @@ find_mola_package(mola_kernel)
 # define lib:
 file(GLOB_RECURSE LIB_SRCS src/*.cpp src/*.h)
 file(GLOB_RECURSE LIB_PUBLIC_HDRS include/*.h)
+
+# Make sure workspace mrpt_libros_bridge include comes before Jazzy's includes
+# to avoid picking up mrpt2 ros2bridge headers from the system install.
+include_directories(BEFORE SYSTEM
+  $<TARGET_PROPERTY:mrpt_libros_bridge::mrpt_libros_bridge,INTERFACE_INCLUDE_DIRECTORIES>
+)
 
 mola_add_library(
   TARGET ${PROJECT_NAME}

@@ -106,7 +106,7 @@ void Rosbag2Dataset::initialize_rds(const Yaml& c)
 
   // Mandatory parameters:
   ENSURE_YAML_ENTRY_EXISTS(c, "params");
-  const auto cfg = c["params"];
+  const mrpt::containers::yaml cfg = c["params"];
   MRPT_LOG_DEBUG_STREAM("Initializing with these params:\n" << cfg);
 
   YAML_LOAD_MEMBER_REQ(rosbag_filename, std::string);
@@ -257,26 +257,26 @@ void Rosbag2Dataset::initialize_rds(const Yaml& c)
 
   for (auto& sensorNode : sensorsYaml.asSequence())
   {
-    const auto& sensor = sensorNode.asMap();
-    const auto  topic  = sensor.at("topic").as<std::string>();
+    mrpt::containers::yaml sensor = sensorNode;
+    const auto  topic  = sensor["topic"].as<std::string>();
 
     std::string sensorLabel = topic;
-    if (sensor.count("sensorLabel") != 0)
+    if (sensor.has("sensorLabel"))
     {
-      sensorLabel = sensor.at("sensorLabel").as<std::string>();
+      sensorLabel = sensor["sensorLabel"].as<std::string>();
     }
 
     // Map to MOLA class: auto or manual:
     std::string sensorType;
 
-    if (sensor.count("type") != 0)
+    if (sensor.has("type"))
     {
-      sensorType = sensor.at("type").as<std::string>();
+      sensorType = sensor["type"].as<std::string>();
     }
     else
     {
       bool topic_is_optional = false;
-      if (sensor.count("is_optional") != 0 && sensor.at("is_optional").as<bool>())
+      if (sensor.has("is_optional") && sensor["is_optional"].as<bool>())
       {
         topic_is_optional = true;
       }
@@ -312,11 +312,11 @@ void Rosbag2Dataset::initialize_rds(const Yaml& c)
 
     // Optional: fixed sensorPose (then ignores/don't need "tf" data):
     std::optional<mrpt::poses::CPose3D> fixedSensorPose;
-    if (sensor.count("fixed_sensor_pose") != 0 && (sensor.count("use_fixed_sensor_pose") == 0 ||
-                                                   sensor.at("use_fixed_sensor_pose").as<bool>()))
+    if (sensor.has("fixed_sensor_pose") && (!sensor.has("use_fixed_sensor_pose") ||
+                                                   sensor["use_fixed_sensor_pose"].as<bool>()))
     {
       fixedSensorPose = mrpt::poses::CPose3D::FromString(
-          "["s + sensor.at("fixed_sensor_pose").as<std::string>() + "]"s);
+          "["s + sensor["fixed_sensor_pose"].as<std::string>() + "]"s);
     }
 
 #if 0  // TODO ?
