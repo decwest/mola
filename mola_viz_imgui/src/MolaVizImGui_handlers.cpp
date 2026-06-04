@@ -32,9 +32,10 @@
 #include <mrpt/obs/CObservationPointCloud.h>
 #include <mrpt/obs/CObservationRotatingScan.h>
 #include <mrpt/obs/CObservationVelodyneScan.h>
-#include <mrpt/opengl/COpenGLScene.h>
-#include <mrpt/opengl/CPointCloudColoured.h>
-#include <mrpt/opengl/stock_objects.h>
+#include <mrpt/viz/Scene.h>
+#include <mrpt/viz/CPointCloudColoured.h>
+#include <mrpt/viz/stock_objects.h>
+#include <mrpt/viz/CSetOfObjects.h>
 
 #include <cstdio>
 #include <set>
@@ -113,8 +114,7 @@ void show_common_sensor_info(const mrpt::obs::CObservation& obs, const std::stri
   ImGui::Text("%s", msg.c_str());
   // too verbose? ImGui::Text("Class: %s", , obs.GetRuntimeClass()->className);
 
-  mrpt::poses::CPose3D sensorPose;
-  obs.getSensorPose(sensorPose);
+  auto sensorPose = obs.getSensorPose();
   ImGui::Text("Sensor pose: %s", sensorPose.asString().c_str());
 }
 
@@ -185,7 +185,7 @@ void handler_images(
 
   if (!st.initialized)
   {
-    auto scene = mrpt::opengl::COpenGLScene::Create();
+    auto scene = mrpt::viz::Scene::Create();
     st.sceneView.setScene(scene);
     st.initialized = true;
   }
@@ -217,9 +217,9 @@ void handler_images(
 struct PointCloudViewState
 {
   mrpt::imgui::CImGuiSceneView           sceneView;
-  mrpt::opengl::CPointCloudColoured::Ptr glPc;
-  mrpt::opengl::CSetOfObjects::Ptr       glCornerRef;
-  mrpt::opengl::CSetOfObjects::Ptr       glCornerSensor;
+  mrpt::viz::CPointCloudColoured::Ptr glPc;
+  mrpt::viz::CSetOfObjects::Ptr       glCornerRef;
+  mrpt::viz::CSetOfObjects::Ptr       glCornerSensor;
   bool                                   initialized = false;
 };
 
@@ -274,10 +274,10 @@ void handler_point_cloud(
 
   if (!st.initialized)
   {
-    auto scene        = mrpt::opengl::COpenGLScene::Create();
-    st.glPc           = mrpt::opengl::CPointCloudColoured::Create();
-    st.glCornerRef    = mrpt::opengl::stock_objects::CornerXYZ(1.0f);
-    st.glCornerSensor = mrpt::opengl::stock_objects::CornerXYZ(0.5f);
+    auto scene        = mrpt::viz::Scene::Create();
+    st.glPc           = mrpt::viz::CPointCloudColoured::Create();
+    st.glCornerRef    = mrpt::viz::stock_objects::CornerXYZ(1.0f);
+    st.glCornerSensor = mrpt::viz::stock_objects::CornerXYZ(0.5f);
     st.glPc->setPointSize(3.0f);
     scene->insert(st.glPc);
     scene->insert(st.glCornerRef);
@@ -304,8 +304,7 @@ void handler_point_cloud(
 
   // Set sensor pose on corner marker:
   {
-    mrpt::poses::CPose3D p;
-    obs->getSensorPose(p);
+    auto p = obs->getSensorPose();
     st.glCornerSensor->setPose(p);
   }
 

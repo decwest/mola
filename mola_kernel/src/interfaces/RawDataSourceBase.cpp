@@ -57,9 +57,9 @@ RawDataSourceBase::~RawDataSourceBase()
   }
   while (worker_pool_export_rawlog_.pendingTasks() > 0)
   {
-    MRPT_LOG_THROTTLE_INFO_STREAM(
-        1.0, "Dtor called while worker_pool_export_rawlog_ still has "
-                 << worker_pool_export_rawlog_.pendingTasks() << " tasks. Waiting for them...");
+    MRPT_LOG_THROTTLE_INFO_FMT(
+        1.0, "Dtor called while worker_pool_export_rawlog_ still has %zu tasks. Waiting for them...",
+        worker_pool_export_rawlog_.pendingTasks());
   }
 }
 
@@ -188,7 +188,7 @@ void RawDataSourceBase::sendObservationsToFrontEnds(const mrpt::obs::CObservatio
       {
         ProfilerEntry pe(profiler_, "send to viz lambda");
 
-        using namespace mrpt::opengl;
+        using namespace mrpt::viz;
 
         // GUI update decimation:
         if (++sv->decimation_counter < sv->decimation)

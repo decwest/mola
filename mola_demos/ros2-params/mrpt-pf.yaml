@@ -36,7 +36,7 @@
     gui_camera_follow_robot: true
     
     # For SE(2) mode: Uncertainty motion model for regular odometry-based motion
-    # See docs for mrpt::obs::CActionRobotMovement2D::TMotionModelOptions or https://docs.mrpt.org/reference/latest/tutorial-motion-models.html
+    # See docs for mrpt::obs::CActionRobotMovement2D::TMotionModelOptions or https://docs.mrpt.org/reference/stable/tutorial-motion-models.html
     motion_model_2d:
       modelSelection: mmGaussian    # (mmGaussian|mmThrun)
       gaussianModel:
@@ -56,7 +56,7 @@
 
     # For SE(2) mode: Uncertainty motion model to use when NO odometry has
     # been received.
-    # See docs for mrpt::obs::CActionRobotMovement2D::TMotionModelOptions or https://docs.mrpt.org/reference/latest/tutorial-motion-models.html
+    # See docs for mrpt::obs::CActionRobotMovement2D::TMotionModelOptions or https://docs.mrpt.org/reference/stable/tutorial-motion-models.html
     motion_model_no_odom_2d:
       modelSelection: mmGaussian    # (mmGaussian|mmThrun)
       gaussianModel:
@@ -81,7 +81,7 @@
 
 
     # Particle filter options:
-    # Refer to docs for: [TParticleFilterOptions](https://docs.mrpt.org/reference/latest/struct_mrpt_bayes_CParticleFilter_TParticleFilterOptions.html)
+    # Refer to docs for: [TParticleFilterOptions](https://docs.mrpt.org/reference/stable/struct_mrpt_bayes_CParticleFilter_TParticleFilterOptions.html)
     # -----------------------------------------------
     pf_options:
       # Perform adaptive sample size? (KLD algorithm)
@@ -105,7 +105,7 @@
       pfAuxFilterOptimal_MLE: false
     
     # Dynamic sample size options.
-    # Refer to docs for [mrpt::slam::TKLDParams](https://docs.mrpt.org/reference/latest/class_mrpt_slam_TKLDParams.html)
+    # Refer to docs for [mrpt::slam::TKLDParams](https://docs.mrpt.org/reference/stable/class_mrpt_slam_TKLDParams.html)
     # and to Dieter Fox's paper: 
     #    Fox, D. (2003). Adapting the sample size in particle filters through
     #    KLD-sampling. The international Journal of robotics research, 22(12), 985-1003.

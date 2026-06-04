@@ -144,7 +144,7 @@ class MolaVizImGui : public ExecutableBase, public VizInterface
    * @{ */
 
   std::future<bool> update_3d_object(
-      const std::string& objName, const std::shared_ptr<mrpt::opengl::CSetOfObjects>& obj,
+      const std::string& objName, const std::shared_ptr<mrpt::viz::CSetOfObjects>& obj,
       const std::string& viewportName = "main",
       const std::string& parentWindow = DEFAULT_WINDOW_NAME) override
   {
@@ -152,7 +152,7 @@ class MolaVizImGui : public ExecutableBase, public VizInterface
   }
 
   std::future<bool> insert_point_cloud_with_decay(
-      const std::shared_ptr<mrpt::opengl::CPointCloudColoured>& cloud, double decay_time_seconds,
+      const std::shared_ptr<mrpt::viz::CPointCloudColoured>& cloud, double decay_time_seconds,
       const std::string& viewportName = "main",
       const std::string& parentWindow = DEFAULT_WINDOW_NAME) override
   {
@@ -191,7 +191,7 @@ class MolaVizImGui : public ExecutableBase, public VizInterface
   }
 
   std::future<bool> execute_custom_code_on_background_scene(
-      const std::function<void(mrpt::opengl::Scene&)>& userCode,
+      const std::function<void(mrpt::viz::Scene&)>& userCode,
       const std::string&                               parentWindow = DEFAULT_WINDOW_NAME) override
   {
     return core_ptr_->execute_custom_code_on_background_scene(userCode, parentWindow);

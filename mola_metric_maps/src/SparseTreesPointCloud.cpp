@@ -26,8 +26,8 @@
 #include <mrpt/obs/CObservation3DRangeScan.h>
 #include <mrpt/obs/CObservationPointCloud.h>
 #include <mrpt/obs/CObservationVelodyneScan.h>
-#include <mrpt/opengl/CPointCloud.h>
-#include <mrpt/opengl/CPointCloudColoured.h>
+#include <mrpt/viz/CPointCloud.h>
+#include <mrpt/viz/CPointCloudColoured.h>
 #include <mrpt/serialization/CArchive.h>  // serialization
 #include <mrpt/system/os.h>
 
@@ -178,7 +178,7 @@ std::string SparseTreesPointCloud::asString() const
       boundingBox().asString().c_str());
 }
 
-void SparseTreesPointCloud::getVisualizationInto(mrpt::opengl::CSetOfObjects& outObj) const
+void SparseTreesPointCloud::getVisualizationInto(mrpt::viz::CSetOfObjects& outObj) const
 {
   MRPT_START
   if (!genericMapParams.enableSaveAs3DObject)
@@ -192,7 +192,7 @@ void SparseTreesPointCloud::getVisualizationInto(mrpt::opengl::CSetOfObjects& ou
   if (renderOptions.colormap == mrpt::img::cmNONE)
   {
     // Single color:
-    auto obj = mrpt::opengl::CPointCloud::Create();
+    auto obj = mrpt::viz::CPointCloud::Create();
 
     const auto lambdaVisitPoints = [&obj](const mrpt::math::TPoint3Df& pt)
     { obj->insertPoint(pt); };
@@ -205,7 +205,7 @@ void SparseTreesPointCloud::getVisualizationInto(mrpt::opengl::CSetOfObjects& ou
   }
   else
   {
-    auto obj = mrpt::opengl::CPointCloudColoured::Create();
+    auto obj = mrpt::viz::CPointCloudColoured::Create();
 
     auto bb = this->boundingBox();
 
@@ -275,7 +275,7 @@ void SparseTreesPointCloud::getVisualizationInto(mrpt::opengl::CSetOfObjects& ou
     {
       const mrpt::math::TPoint3Df gridCenter = outerIdxToCoord(idxs);
 
-      auto glBox = mrpt::opengl::CBox::Create();
+      auto glBox = mrpt::viz::CBox::Create();
       glBox->setWireframe(true);
       const auto org = gridCenter.cast<double>();
       glBox->setBoxCorners(org, org + gridVector_);

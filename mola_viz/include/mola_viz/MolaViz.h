@@ -21,6 +21,9 @@
 #include <mola_kernel/interfaces/ExecutableBase.h>
 #include <mola_kernel/interfaces/VizInterface.h>
 #include <mrpt/gui/CDisplayWindowGUI.h>
+#include <mrpt/viz/CPointCloudColoured.h>
+#include <mrpt/viz/CSetOfObjects.h>
+#include <mrpt/viz/Scene.h>
 
 #include <deque>
 #include <future>
@@ -110,12 +113,12 @@ class MolaViz : public ExecutableBase, public VizInterface
    * @{ */
 
   std::future<bool> update_3d_object(
-      const std::string& objName, const std::shared_ptr<mrpt::opengl::CSetOfObjects>& obj,
+      const std::string& objName, const std::shared_ptr<mrpt::viz::CSetOfObjects>& obj,
       const std::string& viewportName = "main",
       const std::string& parentWindow = DEFAULT_WINDOW_NAME) override;
 
   std::future<bool> insert_point_cloud_with_decay(
-      const std::shared_ptr<mrpt::opengl::CPointCloudColoured>& cloud, double decay_time_seconds,
+      const std::shared_ptr<mrpt::viz::CPointCloudColoured>& cloud, double decay_time_seconds,
       const std::string& viewportName = "main",
       const std::string& parentWindow = DEFAULT_WINDOW_NAME) override;
 
@@ -137,7 +140,7 @@ class MolaViz : public ExecutableBase, public VizInterface
       const std::string& parentWindow = DEFAULT_WINDOW_NAME) override;
 
   std::future<bool> execute_custom_code_on_background_scene(
-      const std::function<void(mrpt::opengl::Scene&)>& userCode,
+      const std::function<void(mrpt::viz::Scene&)>& userCode,
       const std::string&                               parentWindow = DEFAULT_WINDOW_NAME) override;
 
   /** @} */
@@ -245,7 +248,7 @@ class MolaViz : public ExecutableBase, public VizInterface
     DecayingCloud() = default;
     DecayingCloud(
         std::string                                               opengl_viewport_name_,
-        const std::shared_ptr<mrpt::opengl::CPointCloudColoured>& cloud_, float initial_alpha_)
+        const std::shared_ptr<mrpt::viz::CPointCloudColoured>& cloud_, float initial_alpha_)
         : opengl_viewport_name(std::move(opengl_viewport_name_)),
           cloud(cloud_),
           initial_alpha(initial_alpha_)
@@ -253,7 +256,7 @@ class MolaViz : public ExecutableBase, public VizInterface
     }
 
     std::string                                        opengl_viewport_name;
-    std::shared_ptr<mrpt::opengl::CPointCloudColoured> cloud;
+    std::shared_ptr<mrpt::viz::CPointCloudColoured> cloud;
     float                                              initial_alpha = 1.0f;
   };
 

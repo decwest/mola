@@ -22,7 +22,8 @@ find_package(mola_common REQUIRED)
 
 # find CMake dependencies:
 find_package(mola_kernel REQUIRED)
-find_package(mrpt-maps REQUIRED)
+find_package(mrpt_maps REQUIRED)
+find_package(mrpt_viz REQUIRED)
 find_package(mp2p_icp_map REQUIRED)
 
 find_package(TBB) # optional
@@ -61,13 +62,15 @@ mola_add_library(
   TARGET ${PROJECT_NAME}
   SOURCES ${LIB_SRCS} ${LIB_PUBLIC_HDRS}
   PUBLIC_LINK_LIBRARIES
-    mrpt::maps
+    mrpt::mrpt_maps
+    mrpt::mrpt_viz
     tsl::robin_map
     mola::mola_kernel
     mola::mp2p_icp_map
   CMAKE_DEPENDENCIES
     mola_kernel
-    mrpt-maps
+    mrpt_maps
+    mrpt_viz
     mp2p_icp_map
     robin_map
 )

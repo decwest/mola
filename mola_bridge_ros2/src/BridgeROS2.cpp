@@ -972,8 +972,7 @@ void BridgeROS2::internalOn(const mrpt::obs::CObservationImage& obs)
   const std::string sSensorFrameId = obs.sensorLabel;
 
   // Send TF:
-  mrpt::poses::CPose3D sensorPose;
-  obs.getSensorPose(sensorPose);
+  auto sensorPose = obs.getSensorPose();
 
   tf2::Transform transform = mrpt::ros2bridge::toROS_tfTransform(sensorPose);
 
@@ -1015,8 +1014,7 @@ void BridgeROS2::internalOn(const mrpt::obs::CObservation2DRangeScan& obs)
   const std::string sSensorFrameId = obs.sensorLabel;
 
   // Send TF:
-  mrpt::poses::CPose3D sensorPose;
-  obs.getSensorPose(sensorPose);
+  auto sensorPose = obs.getSensorPose();
 
   tf2::Transform transform = mrpt::ros2bridge::toROS_tfTransform(sensorPose);
 
@@ -1193,8 +1191,7 @@ void BridgeROS2::internalOn(const mrpt::obs::CObservationGPS& obs)
   const std::string sSensorFrameId = obs.sensorLabel;
 
   // Send TF:
-  mrpt::poses::CPose3D sensorPose;
-  obs.getSensorPose(sensorPose);
+  auto sensorPose = obs.getSensorPose();
 
   tf2::Transform transform = mrpt::ros2bridge::toROS_tfTransform(sensorPose);
 
@@ -1235,8 +1232,7 @@ void BridgeROS2::internalOn(const mrpt::obs::CObservationIMU& obs)
   const std::string sSensorFrameId = obs.sensorLabel;
 
   // Send TF:
-  mrpt::poses::CPose3D sensorPose;
-  obs.getSensorPose(sensorPose);
+  auto sensorPose = obs.getSensorPose();
 
   if (tf_bc_)
   {

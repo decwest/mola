@@ -27,7 +27,7 @@ Each robotic framework or library has defined its own formats over time:
   and are more efficient and flexible than older versions.
 - `MRPT <https://github.com/MRPT/mrpt>`_, on which MOLA is internally based on, 
   defined its own serialized dataset format (~2005) named
-  `RawLogs <https://docs.mrpt.org/reference/latest/class_mrpt_obs_CRawlog.html>`_, which is ensured
+  `RawLogs <https://docs.mrpt.org/reference/stable/class_mrpt_obs_CRawlog.html>`_, which is ensured
   to be portable across operative systems, backwards compatible across MRPT versions,
   and processor architecture independent.
 

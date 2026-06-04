@@ -213,7 +213,7 @@ Mathematical formulas: ``$f{expr}``
 
 The pattern ``$f{expr}`` evaluates a mathematical expression using the
 `ExprTk library <https://github.com/ArashPartow/exprtk>`_ (via
-`mrpt-expr <https://docs.mrpt.org/reference/latest/group_mrpt_expr_grp.html>`_).
+`mrpt-expr <https://docs.mrpt.org/reference/stable/group_mrpt_expr_grp.html>`_).
 Refer to the ExprTk documentation for the full list of built-in functions and
 operators.  User-defined variables may be available depending on the context in
 which the YAML file is parsed.

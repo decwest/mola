@@ -16,8 +16,10 @@
 
   <depend>mola_kernel</depend>
 
-  <depend>mrpt_libbase</depend>
-  <depend>mrpt_libtclap</depend>
+  <depend>mrpt_io</depend>
+  <depend>mrpt_serialization</depend>
+  <depend>mrpt_system</depend>
+  <depend>mrpt_containers</depend>
 
   <doc_depend>doxygen</doc_depend>
 

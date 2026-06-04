@@ -18,7 +18,10 @@ find_package(mola_common REQUIRED)
 find_package(mola_yaml REQUIRED)
 
 # find dependencies:
-find_package(MRPT 2.15.0 REQUIRED COMPONENTS gui obs maps topography)
+find_package(mrpt_obs REQUIRED)
+find_package(mrpt_topography REQUIRED)
+find_package(mrpt_gui REQUIRED)
+find_package(mrpt_viz REQUIRED)
 
 # define lib:
 set(LIB_SRCS
@@ -67,13 +70,17 @@ mola_add_library(
   TARGET ${PROJECT_NAME}
   SOURCES ${LIB_SRCS} ${LIB_PUBLIC_HDRS}
   PUBLIC_LINK_LIBRARIES
-    mrpt::obs
-    mrpt::topography
+    mrpt::mrpt_obs
+    mrpt::mrpt_topography
+    mrpt::mrpt_gui
+    mrpt::mrpt_viz
     mola::mola_yaml
 #  PRIVATE_LINK_LIBRARIES
   CMAKE_DEPENDENCIES
-    mrpt-obs
-    mrpt-topography
+    mrpt_obs
+    mrpt_topography
+    mrpt_gui
+    mrpt_viz
     mola_yaml
 )
 

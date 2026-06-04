@@ -14,12 +14,12 @@ cmake_minimum_required(VERSION 3.22...3.31)  # Ubuntu 22.04+
 project(mola_bridge_ros2 LANGUAGES CXX)
 
 # find dependencies:
-find_package(mrpt-maps REQUIRED)
+find_package(mrpt_maps REQUIRED)
 
-find_package(mrpt-ros2bridge QUIET)
-if(NOT mrpt-ros2bridge_FOUND)
-  message(STATUS "*NOTE*: Module mola_input_ros2 will NOT be built due to missing"
-    "dependency mrpt-ros2bridge. Set mrpt-ros2bridge_DIR to enable it.")
+find_package(mrpt_libros_bridge QUIET)
+if(NOT mrpt_libros_bridge_FOUND)
+  message(STATUS "*NOTE*: Module mola_bridge_ros2 will NOT be built due to missing"
+    "dependency mrpt_libros_bridge. Set mrpt_libros_bridge_DIR to enable it.")
   return()
 endif()
 
@@ -56,7 +56,7 @@ mola_add_library(
   SOURCES ${LIB_SRCS} ${LIB_PUBLIC_HDRS}
   PRIVATE_LINK_LIBRARIES
     mola::mola_kernel
-    mrpt::maps
+    mrpt::mrpt_maps
     mrpt::ros2bridge
   PUBLIC_LINK_LIBRARIES
     rclcpp::rclcpp
@@ -72,7 +72,7 @@ mola_add_library(
     ${gps_msgs_TARGETS}
   CMAKE_DEPENDENCIES
     mola_kernel
-    mrpt-maps
+    mrpt_maps
 )
 
 # Same for mrpt_libros_bridge

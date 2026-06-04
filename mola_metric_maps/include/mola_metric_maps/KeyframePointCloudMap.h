@@ -29,7 +29,7 @@
 #include <mrpt/maps/CSimplePointsMap.h>
 #include <mrpt/maps/NearestNeighborsCapable.h>
 #include <mrpt/math/TBoundingBox.h>
-#include <mrpt/opengl/opengl_frwds.h>
+#include <mrpt/viz/viz_frwds.h>
 
 #include <map>
 #include <optional>
@@ -238,7 +238,7 @@ class KeyframePointCloudMap : public mrpt::maps::CMetricMap,
   /** Returns a short description of the map. */
   std::string asString() const override;
 
-  void getVisualizationInto(mrpt::opengl::CSetOfObjects& outObj) const override;
+  void getVisualizationInto(mrpt::viz::CSetOfObjects& outObj) const override;
 
   /** Returns true if the map is empty */
   bool isEmpty() const override;
@@ -481,7 +481,7 @@ class KeyframePointCloudMap : public mrpt::maps::CMetricMap,
     /** Builds (or get cached) visualization of the cloud in this KF, already transformed to its
      * global pose.
      */
-    std::shared_ptr<mrpt::opengl::CPointCloudColoured> getViz(const TRenderOptions& ro) const;
+    std::shared_ptr<mrpt::viz::CPointCloudColoured> getViz(const TRenderOptions& ro) const;
 
    private:
     std::size_t k_correspondences_for_cov_;
@@ -511,7 +511,7 @@ class KeyframePointCloudMap : public mrpt::maps::CMetricMap,
     mutable mrpt::maps::CPointsMap::Ptr pointcloud_global_;
 
     /** Cached visualization, created/getted by getViz() */
-    mutable std::shared_ptr<mrpt::opengl::CPointCloudColoured> cached_viz_;
+    mutable std::shared_ptr<mrpt::viz::CPointCloudColoured> cached_viz_;
   };
 
   std::map<KeyFrameID, KeyFrame> keyframes_;

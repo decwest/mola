@@ -442,7 +442,7 @@ void recursiveProcessIncludes(yaml::node_t& n, const mola::YAMLParseOptions& opt
     auto nestedOpts             = opts;
     nestedOpts.includesBasePath = newIncludeBaseDir;
 
-    n = yaml::FromText(mola::parse_yaml(mola::yaml_to_string(filData), nestedOpts));
+    n = std::make_shared<yaml>(yaml::FromText(mola::parse_yaml(mola::yaml_to_string(filData), nestedOpts)));
 
     if (::getenv("VERBOSE"))
     {

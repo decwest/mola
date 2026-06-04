@@ -23,9 +23,9 @@
 #include <mola_viz_imgui/MolaVizImGuiCore.h>
 #include <mrpt/containers/yaml.h>
 #include <mrpt/core/lock_helper.h>
-#include <mrpt/opengl/COpenGLScene.h>
-#include <mrpt/opengl/CPointCloudColoured.h>
-#include <mrpt/opengl/CSetOfObjects.h>
+#include <mrpt/viz/Scene.h>
+#include <mrpt/viz/CPointCloudColoured.h>
+#include <mrpt/viz/CSetOfObjects.h>
 
 #include <cstdlib>
 #include <filesystem>
@@ -132,7 +132,7 @@ void MolaVizImGuiCore::init_for_embed(const window_name_t& name)
   }
   auto& wd            = windows_[name];
   wd.glfw_window      = nullptr;
-  wd.background_scene = mrpt::opengl::COpenGLScene::Create();
+  wd.background_scene = mrpt::viz::Scene::Create();
   // No background_scene_view — the embed host renders via its own CImGuiSceneView.
   embed_active_ = true;
 }
@@ -171,12 +171,12 @@ MolaVizImGuiCore::PerWindowData& MolaVizImGuiCore::init_window(
 {
   auto& wd                 = windows_[name];
   wd.glfw_window           = win;
-  wd.background_scene      = mrpt::opengl::COpenGLScene::Create();
+  wd.background_scene      = mrpt::viz::Scene::Create();
   wd.background_scene_view = std::make_unique<mrpt::imgui::CImGuiSceneView>();
   return wd;
 }
 
-std::shared_ptr<mrpt::opengl::COpenGLScene> MolaVizImGuiCore::get_background_scene(
+std::shared_ptr<mrpt::viz::Scene> MolaVizImGuiCore::get_background_scene(
     const window_name_t& name)
 {
   auto it = windows_.find(name);
@@ -627,7 +627,7 @@ std::future<std::optional<std::string>> MolaVizImGuiCore::open_file_dialog(
 // ---------------------------------------------------------------------------
 
 std::future<bool> MolaVizImGuiCore::update_3d_object(
-    const std::string& objName, const std::shared_ptr<mrpt::opengl::CSetOfObjects>& obj,
+    const std::string& objName, const std::shared_ptr<mrpt::viz::CSetOfObjects>& obj,
     const std::string& viewportName, const std::string& parentWindow)
 {
   auto task = std::make_shared<std::packaged_task<bool()>>(
@@ -639,15 +639,15 @@ std::future<bool> MolaVizImGuiCore::update_3d_object(
         auto&           scene = it->second.background_scene;
         std::lock_guard lk(it->second.background_scene_mtx);
 
-        mrpt::opengl::CSetOfObjects::Ptr container;
+        mrpt::viz::CSetOfObjects::Ptr container;
         if (auto o = scene->getByName(objName, viewportName); o)
-          container = std::dynamic_pointer_cast<mrpt::opengl::CSetOfObjects>(o);
+          container = std::dynamic_pointer_cast<mrpt::viz::CSetOfObjects>(o);
         if (!container)
         {
           // Either the name was unused, or an object of a different type is
           // stored under it; (re)create a CSetOfObjects (insert overwrites by
           // name) so we never dereference a null container below.
-          container = mrpt::opengl::CSetOfObjects::Create();
+          container = mrpt::viz::CSetOfObjects::Create();
           scene->insert(container, viewportName);
         }
         *container = *obj;
@@ -661,7 +661,7 @@ std::future<bool> MolaVizImGuiCore::update_3d_object(
 }
 
 std::future<bool> MolaVizImGuiCore::insert_point_cloud_with_decay(
-    const std::shared_ptr<mrpt::opengl::CPointCloudColoured>& cloud, double decay_time_seconds,
+    const std::shared_ptr<mrpt::viz::CPointCloudColoured>& cloud, double decay_time_seconds,
     const std::string& viewportName, const std::string& parentWindow)
 {
   auto task = std::make_shared<std::packaged_task<bool()>>(
@@ -677,14 +677,14 @@ std::future<bool> MolaVizImGuiCore::insert_point_cloud_with_decay(
         constexpr const char* DECAY_NAME = "__viz_decaying_clouds";
         std::lock_guard       lk(wd.background_scene_mtx);
 
-        mrpt::opengl::CSetOfObjects::Ptr container;
+        mrpt::viz::CSetOfObjects::Ptr container;
         if (auto o = wd.background_scene->getByName(DECAY_NAME, viewportName); o)
-          container = std::dynamic_pointer_cast<mrpt::opengl::CSetOfObjects>(o);
+          container = std::dynamic_pointer_cast<mrpt::viz::CSetOfObjects>(o);
         if (!container)
         {
           // Either the reserved name was never used, or someone inserted a
           // non-CSetOfObjects under it.  Recreate fresh (overwrites by name).
-          container = mrpt::opengl::CSetOfObjects::Create();
+          container = mrpt::viz::CSetOfObjects::Create();
           wd.background_scene->insert(container, viewportName);
           container->setName(DECAY_NAME);
         }
@@ -727,7 +727,7 @@ std::future<bool> MolaVizImGuiCore::clear_all_point_clouds_with_decay(
         constexpr const char* DECAY_NAME = "__viz_decaying_clouds";
         std::lock_guard       lk(wd.background_scene_mtx);
         if (auto o = wd.background_scene->getByName(DECAY_NAME, viewportName); o)
-          if (auto c = std::dynamic_pointer_cast<mrpt::opengl::CSetOfObjects>(o); c) c->clear();
+          if (auto c = std::dynamic_pointer_cast<mrpt::viz::CSetOfObjects>(o); c) c->clear();
         wd.decaying_clouds.clear();
         return true;
       });
@@ -798,7 +798,7 @@ std::future<bool> MolaVizImGuiCore::update_viewport_camera_orthographic(
 }
 
 std::future<bool> MolaVizImGuiCore::execute_custom_code_on_background_scene(
-    const std::function<void(mrpt::opengl::Scene&)>& userCode, const std::string& parentWindow)
+    const std::function<void(mrpt::viz::Scene&)>& userCode, const std::string& parentWindow)
 {
   auto task = std::make_shared<std::packaged_task<bool()>>(
       [this, userCode, parentWindow]()
