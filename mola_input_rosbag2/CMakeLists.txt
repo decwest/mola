@@ -18,14 +18,6 @@ find_package(mola_common REQUIRED)
 # find dependencies:
 find_package(mrpt_obs REQUIRED)
 find_package(mrpt_libros_bridge REQUIRED)
-# Ensure we use the workspace mrpt-ros2bridge, not the system one from Jazzy:
-if(mrpt_libros_bridge_DIR)
-  get_filename_component(_mrpt_bridge_root "${mrpt_libros_bridge_DIR}" DIRECTORY)
-  get_filename_component(_mrpt_bridge_root "${_mrpt_bridge_root}" DIRECTORY)
-  get_filename_component(_mrpt_bridge_root "${_mrpt_bridge_root}" DIRECTORY)
-  set(mrpt-ros2bridge_DIR "${_mrpt_bridge_root}/lib/cmake/mrpt-ros2bridge" CACHE PATH "" FORCE)
-endif()
-find_package(mrpt_libros_bridge REQUIRED)  # for mrpt::ros2bridge alias
 
 find_package(tf2_ros REQUIRED)
 find_package(nav_msgs REQUIRED)
@@ -55,7 +47,7 @@ mola_add_library(
   PRIVATE_LINK_LIBRARIES
     mola::mola_kernel
     mrpt::mrpt_obs
-    mrpt::ros2bridge
+    mrpt_libros_bridge::mrpt_libros_bridge
     tf2::tf2
     rosbag2_cpp::rosbag2_cpp
     tf2_geometry_msgs::tf2_geometry_msgs

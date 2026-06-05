@@ -22,14 +22,6 @@ if(NOT mrpt_libros_bridge_FOUND)
     "dependency mrpt_libros_bridge. Set mrpt_libros_bridge_DIR to enable it.")
   return()
 endif()
-# Ensure we use the workspace mrpt-ros2bridge, not the system one from Jazzy:
-if(mrpt_libros_bridge_DIR)
-  get_filename_component(_mrpt_bridge_root "${mrpt_libros_bridge_DIR}" DIRECTORY)
-  get_filename_component(_mrpt_bridge_root "${_mrpt_bridge_root}" DIRECTORY)
-  get_filename_component(_mrpt_bridge_root "${_mrpt_bridge_root}" DIRECTORY)
-  set(mrpt-ros2bridge_DIR "${_mrpt_bridge_root}/lib/cmake/mrpt-ros2bridge" CACHE PATH "" FORCE)
-endif()
-find_package(mrpt_libros_bridge REQUIRED)  # for mrpt::ros2bridge alias
 
 # MOLA core dependencies:
 # MOLA CMake scripts: "mola_xxx()"
@@ -80,7 +72,7 @@ mola_add_library(
   PRIVATE_LINK_LIBRARIES
     mola::mola_kernel
     mrpt::mrpt_maps
-    mrpt::ros2bridge
+    mrpt_libros_bridge::mrpt_libros_bridge
   PUBLIC_LINK_LIBRARIES
     rclcpp::rclcpp
     tf2::tf2
