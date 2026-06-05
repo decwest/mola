@@ -258,7 +258,7 @@ void Rosbag2Dataset::initialize_rds(const Yaml& c)
   for (auto& sensorNode : sensorsYaml.asSequence())
   {
     mrpt::containers::yaml sensor = sensorNode;
-    const auto  topic  = sensor["topic"].as<std::string>();
+    const auto             topic  = sensor["topic"].as<std::string>();
 
     std::string sensorLabel = topic;
     if (sensor.has("sensorLabel"))
@@ -312,8 +312,8 @@ void Rosbag2Dataset::initialize_rds(const Yaml& c)
 
     // Optional: fixed sensorPose (then ignores/don't need "tf" data):
     std::optional<mrpt::poses::CPose3D> fixedSensorPose;
-    if (sensor.has("fixed_sensor_pose") && (!sensor.has("use_fixed_sensor_pose") ||
-                                                   sensor["use_fixed_sensor_pose"].as<bool>()))
+    if (sensor.has("fixed_sensor_pose") &&
+        (!sensor.has("use_fixed_sensor_pose") || sensor["use_fixed_sensor_pose"].as<bool>()))
     {
       fixedSensorPose = mrpt::poses::CPose3D::FromString(
           "["s + sensor["fixed_sensor_pose"].as<std::string>() + "]"s);

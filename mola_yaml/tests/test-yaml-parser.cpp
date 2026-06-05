@@ -541,7 +541,8 @@ void test_yaml2stringAdditional()
   // Nested map round-trip preserves structure
   {
     const mrpt::containers::yaml inner = mrpt::containers::yaml::Map({{"x", 10}, {"y", 20}});
-    mrpt::containers::yaml       outer = mrpt::containers::yaml::Map({{"inner", std::make_shared<mrpt::containers::yaml>(inner)}});
+    mrpt::containers::yaml       outer =
+        mrpt::containers::yaml::Map({{"inner", std::make_shared<mrpt::containers::yaml>(inner)}});
 
     const auto s = mola::yaml_to_string(outer);
     const auto y = mrpt::containers::yaml::FromText(s);

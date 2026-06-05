@@ -24,13 +24,13 @@
 #include <mrpt/math/TOrientedBox.h>
 #include <mrpt/obs/CObservationPointCloud.h>
 #include <mrpt/obs/customizable_obs_viz.h>
-#include <mrpt/viz/CPointCloudColoured.h>
-#include <mrpt/viz/Scene.h>
-#include <mrpt/viz/stock_objects.h>
 #include <mrpt/poses/Lie/SO.h>
 #include <mrpt/serialization/CArchive.h>  // serialization
 #include <mrpt/system/string_utils.h>  // unitsFormat()
 #include <mrpt/version.h>  // For MRPT_VERSION
+#include <mrpt/viz/CPointCloudColoured.h>
+#include <mrpt/viz/Scene.h>
+#include <mrpt/viz/stock_objects.h>
 
 #include <numeric>  // std::accumulate
 
@@ -49,8 +49,8 @@
 #include <mrpt/viz/CEllipsoid3D.h>
 #include <mrpt/viz/CGridPlaneXY.h>
 #include <mrpt/viz/CPointCloud.h>
-#include <mrpt/viz/CSetOfObjects.h>
 #include <mrpt/viz/CSetOfLines.h>
+#include <mrpt/viz/CSetOfObjects.h>
 #include <mrpt/viz/Scene.h>
 
 #include <fstream>

@@ -20,11 +20,11 @@
 #include <mola_kernel/pretty_print_exception.h>
 #include <mola_launcher/MolaLauncherApp.h>
 #include <mola_yaml/yaml_helpers.h>
-#include <CLI/CLI.hpp>
 #include <mrpt/core/exceptions.h>
 #include <mrpt/rtti/CObject.h>
 #include <mrpt/system/filesystem.h>
 
+#include <CLI/CLI.hpp>
 #include <csignal>
 #include <iostream>
 #include <string>
@@ -53,9 +53,8 @@ void mola_install_signal_handler()
 }
 
 int mola_cli_launch_slam(
-    const std::string& file_yml, const std::string& verbosity_level,
-    bool enable_profiler, bool enable_profiler_whole,
-    const std::optional<std::vector<std::string>>& rosArgs)
+    const std::string& file_yml, const std::string& verbosity_level, bool enable_profiler,
+    bool enable_profiler_whole, const std::optional<std::vector<std::string>>& rosArgs)
 {
   using namespace std::string_literals;
 
@@ -101,8 +100,7 @@ int mola_cli_rtti_list_all()
   mola::MolaLauncherApp app;
   theApp = &app;
   app.scanAndLoadLibraries();
-  for (const auto& c : mrpt::rtti::getAllRegisteredClasses())
-    std::cout << c->className << "\n";
+  for (const auto& c : mrpt::rtti::getAllRegisteredClasses()) std::cout << c->className << "\n";
   return 0;
 }
 
@@ -172,30 +170,35 @@ int main(int argc, char** argv)
     app.add_option("config", yaml_cfg, "Input YAML config file (*.yaml)");
 
     std::string verbosity_level;
-    app.add_option("-v,--verbosity", verbosity_level,
-                   "Verbosity level: ERROR|WARN|INFO|DEBUG (Default: INFO)");
+    app.add_option(
+        "-v,--verbosity", verbosity_level,
+        "Verbosity level: ERROR|WARN|INFO|DEBUG (Default: INFO)");
 
     bool enable_profiler       = false;
     bool enable_profiler_whole = false;
-    app.add_flag("-p,--profiler", enable_profiler,
-                 "Enable time profiler by default in all modules");
-    app.add_flag("--profiler-whole", enable_profiler_whole,
-                 "Enable whole-history time profiler (debug use only)");
+    app.add_flag(
+        "-p,--profiler", enable_profiler, "Enable time profiler by default in all modules");
+    app.add_flag(
+        "--profiler-whole", enable_profiler_whole,
+        "Enable whole-history time profiler (debug use only)");
 
     bool rtti_list_all = false;
-    app.add_flag("--rtti-list-all", rtti_list_all,
-                 "Loads all MOLA modules, list all registered classes, and exits.");
+    app.add_flag(
+        "--rtti-list-all", rtti_list_all,
+        "Loads all MOLA modules, list all registered classes, and exits.");
 
     std::string rtti_list_children;
-    app.add_option("--rtti-children-of", rtti_list_children,
-                   "List all classes inheriting from the given one, and exits.");
+    app.add_option(
+        "--rtti-children-of", rtti_list_children,
+        "List all classes inheriting from the given one, and exits.");
 
     bool list_modules = false;
     app.add_flag("--list-modules", list_modules, "List all MOLA module libraries and exit.");
 
     bool list_module_shared_dirs = false;
-    app.add_flag("--list-module-shared-dirs", list_module_shared_dirs,
-                 "Find and list all MOLA module shared directories and exit.");
+    app.add_flag(
+        "--list-module-shared-dirs", list_module_shared_dirs,
+        "Find and list all MOLA module shared directories and exit.");
 
     // Handle ROS arguments before CLI11 parsing
     std::optional<std::vector<std::string>> rosArgs;
@@ -227,8 +230,8 @@ int main(int argc, char** argv)
 
     if (list_module_shared_dirs) return mola_cli_list_module_shared_dirs();
 
-    return mola_cli_launch_slam(yaml_cfg, verbosity_level, enable_profiler,
-                                enable_profiler_whole, rosArgs);
+    return mola_cli_launch_slam(
+        yaml_cfg, verbosity_level, enable_profiler, enable_profiler_whole, rosArgs);
   }
   catch (std::exception& e)
   {

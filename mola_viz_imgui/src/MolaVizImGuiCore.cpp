@@ -23,9 +23,9 @@
 #include <mola_viz_imgui/MolaVizImGuiCore.h>
 #include <mrpt/containers/yaml.h>
 #include <mrpt/core/lock_helper.h>
-#include <mrpt/viz/Scene.h>
 #include <mrpt/viz/CPointCloudColoured.h>
 #include <mrpt/viz/CSetOfObjects.h>
+#include <mrpt/viz/Scene.h>
 
 #include <cstdlib>
 #include <filesystem>
@@ -176,8 +176,7 @@ MolaVizImGuiCore::PerWindowData& MolaVizImGuiCore::init_window(
   return wd;
 }
 
-std::shared_ptr<mrpt::viz::Scene> MolaVizImGuiCore::get_background_scene(
-    const window_name_t& name)
+std::shared_ptr<mrpt::viz::Scene> MolaVizImGuiCore::get_background_scene(const window_name_t& name)
 {
   auto it = windows_.find(name);
   if (it == windows_.end()) return {};

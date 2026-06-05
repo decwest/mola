@@ -58,7 +58,8 @@ RawDataSourceBase::~RawDataSourceBase()
   while (worker_pool_export_rawlog_.pendingTasks() > 0)
   {
     MRPT_LOG_THROTTLE_INFO_FMT(
-        1.0, "Dtor called while worker_pool_export_rawlog_ still has %zu tasks. Waiting for them...",
+        1.0,
+        "Dtor called while worker_pool_export_rawlog_ still has %zu tasks. Waiting for them...",
         worker_pool_export_rawlog_.pendingTasks());
   }
 }

@@ -23,7 +23,6 @@
 #include <mola_viz_imgui/MolaVizImGuiCore.h>
 #include <mrpt/imgui/CImGuiSceneView.h>
 #include <mrpt/maps/CSimplePointsMap.h>
-#include <mrpt/maps/CSimplePointsMap.h>
 #include <mrpt/obs/CObservation2DRangeScan.h>
 #include <mrpt/obs/CObservation3DRangeScan.h>
 #include <mrpt/obs/CObservationGPS.h>
@@ -32,10 +31,10 @@
 #include <mrpt/obs/CObservationPointCloud.h>
 #include <mrpt/obs/CObservationRotatingScan.h>
 #include <mrpt/obs/CObservationVelodyneScan.h>
-#include <mrpt/viz/Scene.h>
 #include <mrpt/viz/CPointCloudColoured.h>
-#include <mrpt/viz/stock_objects.h>
 #include <mrpt/viz/CSetOfObjects.h>
+#include <mrpt/viz/Scene.h>
+#include <mrpt/viz/stock_objects.h>
 
 #include <cstdio>
 #include <set>
@@ -216,11 +215,11 @@ void handler_images(
 
 struct PointCloudViewState
 {
-  mrpt::imgui::CImGuiSceneView           sceneView;
+  mrpt::imgui::CImGuiSceneView        sceneView;
   mrpt::viz::CPointCloudColoured::Ptr glPc;
   mrpt::viz::CSetOfObjects::Ptr       glCornerRef;
   mrpt::viz::CSetOfObjects::Ptr       glCornerSensor;
-  bool                                   initialized = false;
+  bool                                initialized = false;
 };
 
 void handler_point_cloud(

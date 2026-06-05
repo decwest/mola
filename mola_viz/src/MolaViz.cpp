@@ -35,13 +35,13 @@
 #include <mrpt/obs/CObservationPointCloud.h>
 #include <mrpt/obs/CObservationRotatingScan.h>
 #include <mrpt/obs/CObservationVelodyneScan.h>
-#include <mrpt/viz/Scene.h>
-#include <mrpt/viz/CPointCloudColoured.h>
-#include <mrpt/viz/stock_objects.h>
-#include <mrpt/viz/CSetOfObjects.h>
-#include <mrpt/viz/opengl_fonts.h>
 #include <mrpt/system/thread_name.h>
 #include <mrpt/version.h>
+#include <mrpt/viz/CPointCloudColoured.h>
+#include <mrpt/viz/CSetOfObjects.h>
+#include <mrpt/viz/Scene.h>
+#include <mrpt/viz/opengl_fonts.h>
+#include <mrpt/viz/stock_objects.h>
 
 #include <array>
 #include <cinttypes>
@@ -274,9 +274,9 @@ void gui_handler_images(
 struct PointCloudGLObjects
 {
   mrpt::gui::MRPT2NanoguiGLCanvas*            glControl = nullptr;
-  mrpt::viz::CPointCloudColoured::Ptr      glPc;
-  mrpt::viz::CSetOfObjects::Ptr            glCornerRef;
-  mrpt::viz::CSetOfObjects::Ptr            glCornerSensor;
+  mrpt::viz::CPointCloudColoured::Ptr         glPc;
+  mrpt::viz::CSetOfObjects::Ptr               glCornerRef;
+  mrpt::viz::CSetOfObjects::Ptr               glCornerSensor;
   std::optional<mrpt::LockHelper<std::mutex>> lck;
 };
 
@@ -317,8 +317,8 @@ PointCloudGLObjects setup_or_reuse_point_cloud_gl(
 }
 
 bool populate_from_observation_point_cloud(
-    const mrpt::obs::CObservationPointCloud&      objPc,
-    const mrpt::viz::CPointCloudColoured::Ptr& glPc, nanogui::Window* w, double sensorDecimation)
+    const mrpt::obs::CObservationPointCloud& objPc, const mrpt::viz::CPointCloudColoured::Ptr& glPc,
+    nanogui::Window* w, double sensorDecimation)
 {
   auto& objPcMut = const_cast<mrpt::obs::CObservationPointCloud&>(objPc);
   objPcMut.load();
@@ -380,7 +380,7 @@ bool populate_from_observation_point_cloud(
 }
 
 void populate_from_rotating_scan(
-    const mrpt::obs::CObservationRotatingScan&    objRS,
+    const mrpt::obs::CObservationRotatingScan& objRS,
     const mrpt::viz::CPointCloudColoured::Ptr& glPc, nanogui::Window* w, double sensorDecimation)
 {
   auto& objRSMut = const_cast<mrpt::obs::CObservationRotatingScan&>(objRS);
@@ -407,7 +407,7 @@ void populate_from_rotating_scan(
 }
 
 void populate_from_3d_range_scan(
-    const mrpt::obs::CObservation3DRangeScan&     obj3D,
+    const mrpt::obs::CObservation3DRangeScan&  obj3D,
     const mrpt::viz::CPointCloudColoured::Ptr& glPc, nanogui::Window* w, double sensorDecimation,
     bool& color_from_z)
 {
@@ -448,7 +448,7 @@ void populate_from_3d_range_scan(
 }
 
 void populate_from_2d_range_scan(
-    const mrpt::obs::CObservation2DRangeScan&     obj2D,
+    const mrpt::obs::CObservation2DRangeScan&  obj2D,
     const mrpt::viz::CPointCloudColoured::Ptr& glPc, nanogui::Window* w, double sensorDecimation)
 {
   mrpt::maps::CSimplePointsMap auxMap;
@@ -458,7 +458,7 @@ void populate_from_2d_range_scan(
 }
 
 bool populate_from_velodyne_scan(
-    const mrpt::obs::CObservationVelodyneScan&    objVel,
+    const mrpt::obs::CObservationVelodyneScan& objVel,
     const mrpt::viz::CPointCloudColoured::Ptr& glPc, nanogui::Window* w, double sensorDecimation)
 {
   if (objVel.point_cloud.size() == 0)
@@ -1736,9 +1736,8 @@ std::future<bool> MolaViz::update_3d_object(
 }
 
 std::future<bool> MolaViz::insert_point_cloud_with_decay(
-    const std::shared_ptr<mrpt::viz::CPointCloudColoured>& cloud,
-    const double decay_time_seconds, const std::string& viewportName,
-    const std::string& parentWindow)
+    const std::shared_ptr<mrpt::viz::CPointCloudColoured>& cloud, const double decay_time_seconds,
+    const std::string& viewportName, const std::string& parentWindow)
 {
   using return_type = bool;
 
@@ -1978,8 +1977,8 @@ std::future<bool> MolaViz::output_console_message(
         ASSERT_(topWin);
         ASSERT_(topWin->background_scene);
 
-        const double              LINE_HEIGHT  = console_text_font_size_;
-        const double              LINE_SPACING = 3.0;
+        const double           LINE_HEIGHT  = console_text_font_size_;
+        const double           LINE_SPACING = 3.0;
         mrpt::viz::TFontParams fp;
         fp.vfont_scale = static_cast<float>(LINE_HEIGHT);
 

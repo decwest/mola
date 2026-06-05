@@ -30,8 +30,8 @@
 #include <mrpt/containers/yaml_frwd.h>
 #include <mrpt/math/TPoint2D.h>
 #include <mrpt/math/TPoint3D.h>
-#include <mrpt/viz/viz_frwds.h>
 #include <mrpt/rtti/CObject.h>
+#include <mrpt/viz/viz_frwds.h>
 
 #include <future>
 #include <memory>
@@ -268,7 +268,7 @@ class VizInterface
    */
   virtual std::future<bool> execute_custom_code_on_background_scene(
       const std::function<void(mrpt::viz::Scene&)>& userCode,
-      const std::string&                               parentWindow = "main") = 0;
+      const std::string&                            parentWindow = "main") = 0;
 
   /** @} */
 

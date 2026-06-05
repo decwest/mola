@@ -454,7 +454,9 @@ void MolaLauncherApp::executor_thread(InfoPerRunningThread& rds)
       const bool ontime = timer.sleep();
       if (!ontime)
         MRPT_LOG_THROTTLE_WARN_FMT(
-            30.0, "Could not achieve desired real-time execution rate (%.2f Hz) on thread for sensor named: %s",
+            30.0,
+            "Could not achieve desired real-time execution rate (%.2f Hz) on thread for sensor "
+            "named: %s",
             rds.execution_rate, rds.name.c_str());
     };
 

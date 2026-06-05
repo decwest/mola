@@ -141,7 +141,7 @@ class MolaViz : public ExecutableBase, public VizInterface
 
   std::future<bool> execute_custom_code_on_background_scene(
       const std::function<void(mrpt::viz::Scene&)>& userCode,
-      const std::string&                               parentWindow = DEFAULT_WINDOW_NAME) override;
+      const std::string&                            parentWindow = DEFAULT_WINDOW_NAME) override;
 
   /** @} */
 
@@ -247,7 +247,7 @@ class MolaViz : public ExecutableBase, public VizInterface
   {
     DecayingCloud() = default;
     DecayingCloud(
-        std::string                                               opengl_viewport_name_,
+        std::string                                            opengl_viewport_name_,
         const std::shared_ptr<mrpt::viz::CPointCloudColoured>& cloud_, float initial_alpha_)
         : opengl_viewport_name(std::move(opengl_viewport_name_)),
           cloud(cloud_),
@@ -255,9 +255,9 @@ class MolaViz : public ExecutableBase, public VizInterface
     {
     }
 
-    std::string                                        opengl_viewport_name;
+    std::string                                     opengl_viewport_name;
     std::shared_ptr<mrpt::viz::CPointCloudColoured> cloud;
-    float                                              initial_alpha = 1.0f;
+    float                                           initial_alpha = 1.0f;
   };
 
   struct PerWindowData

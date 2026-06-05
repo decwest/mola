@@ -46,7 +46,8 @@ static void test1()
   for (size_t i = 0; i < kitti.size(); i++)
   {
     if (kitti.getType(i) != mrpt::obs::CRawlog::TEntryType::etObservation) continue;
-    auto candidate = std::dynamic_pointer_cast<mrpt::obs::CObservationPointCloud>(kitti.getAsObservation(i));
+    auto candidate =
+        std::dynamic_pointer_cast<mrpt::obs::CObservationPointCloud>(kitti.getAsObservation(i));
     if (candidate) pcObs.push_back(candidate);
   }
   ASSERT_GE_(pcObs.size(), 2UL);

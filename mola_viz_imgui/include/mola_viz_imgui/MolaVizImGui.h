@@ -192,7 +192,7 @@ class MolaVizImGui : public ExecutableBase, public VizInterface
 
   std::future<bool> execute_custom_code_on_background_scene(
       const std::function<void(mrpt::viz::Scene&)>& userCode,
-      const std::string&                               parentWindow = DEFAULT_WINDOW_NAME) override
+      const std::string&                            parentWindow = DEFAULT_WINDOW_NAME) override
   {
     return core_ptr_->execute_custom_code_on_background_scene(userCode, parentWindow);
   }

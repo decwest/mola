@@ -21,10 +21,10 @@
 #include <imgui.h>
 #include <mola_kernel/interfaces/VizInterface.h>
 #include <mrpt/imgui/CImGuiSceneView.h>
-#include <mrpt/viz/Scene.h>
+#include <mrpt/system/COutputLogger.h>
 #include <mrpt/viz/CPointCloudColoured.h>
 #include <mrpt/viz/CSetOfObjects.h>
-#include <mrpt/system/COutputLogger.h>
+#include <mrpt/viz/Scene.h>
 
 #include <atomic>
 #include <cstdint>
@@ -217,7 +217,7 @@ class MolaVizImGuiCore : public VizInterface, public mrpt::system::COutputLogger
 
   std::future<bool> execute_custom_code_on_background_scene(
       const std::function<void(mrpt::viz::Scene&)>& userCode,
-      const std::string&                               parentWindow = DEFAULT_WINDOW_NAME) override;
+      const std::string&                            parentWindow = DEFAULT_WINDOW_NAME) override;
 
   /** @} */
   // =========================================================================
@@ -320,14 +320,13 @@ class MolaVizImGuiCore : public VizInterface, public mrpt::system::COutputLogger
   {
     DecayingCloud() = default;
     DecayingCloud(
-        std::string vp, const std::shared_ptr<mrpt::viz::CPointCloudColoured>& cloud_,
-        float alpha_)
+        std::string vp, const std::shared_ptr<mrpt::viz::CPointCloudColoured>& cloud_, float alpha_)
         : viewport_name(std::move(vp)), cloud(cloud_), initial_alpha(alpha_)
     {
     }
-    std::string                                        viewport_name;
+    std::string                                     viewport_name;
     std::shared_ptr<mrpt::viz::CPointCloudColoured> cloud;
-    float                                              initial_alpha = 1.0f;
+    float                                           initial_alpha = 1.0f;
   };
 
   struct PerWindowData
@@ -335,7 +334,7 @@ class MolaVizImGuiCore : public VizInterface, public mrpt::system::COutputLogger
     GLFWwindow* glfw_window = nullptr;  // nullptr in embed mode
 
     std::shared_ptr<mrpt::viz::Scene> background_scene;
-    std::mutex                                  background_scene_mtx;
+    std::mutex                        background_scene_mtx;
 
     /// nullptr in embed mode (host renders via its own CImGuiSceneView).
     std::unique_ptr<mrpt::imgui::CImGuiSceneView> background_scene_view;

@@ -1709,7 +1709,9 @@ void BridgeROS2::publishLocalizationTf(const LocalizationSourceBase::Localizatio
       // TransformStamped here would inject empty frame_ids into every
       // subscriber's tf2 buffer (TF_NO_FRAME_ID / TF_SELF_TRANSFORM spam).
       MRPT_LOG_THROTTLE_ERROR_FMT(
-          5.0, "publish_localization_following_rep105=true but could not resolve tf '%s' -> '%s' at scan stamp (%s); skipping TF publish.",
+          5.0,
+          "publish_localization_following_rep105=true but could not resolve tf '%s' -> '%s' at "
+          "scan stamp (%s); skipping TF publish.",
           params_.odom_frame.c_str(), l.child_frame.c_str(), ex.what());
       return;
     }
@@ -2312,8 +2314,7 @@ void BridgeROS2::publishDiagnostics()
       catch (const std::exception& e)
       {
         MRPT_LOG_THROTTLE_WARN_FMT(
-            5.0, "Exception in DiagnosticsProvider::getDiagnostics(): %s",
-            e.what());
+            5.0, "Exception in DiagnosticsProvider::getDiagnostics(): %s", e.what());
         continue;
       }
 
