@@ -38,10 +38,20 @@ static void test1()
 
   std::cout << "Loaded test kitti dataset entries: " << kitti.size() << "\n";
 
-  auto obs1 =
-      std::dynamic_pointer_cast<mrpt::obs::CObservationPointCloud>(kitti.getAsObservation(0));
-  auto obs2 =
-      std::dynamic_pointer_cast<mrpt::obs::CObservationPointCloud>(kitti.getAsObservation(8));
+  // Original indices 0 and 8 were first and third lidar scans in a rawlog with
+  // interspersed camera images (indices: lidar0, cam, cam, lidar1, cam, cam, lidar2, cam, lidar3).
+  // After stripping camera images, the third lidar scan is at a different index.
+  // Collect all CObservationPointCloud and pick first and third.
+  std::vector<mrpt::obs::CObservationPointCloud::Ptr> pcObs;
+  for (size_t i = 0; i < kitti.size(); i++)
+  {
+    if (kitti.getType(i) != mrpt::obs::CRawlog::TEntryType::etObservation) continue;
+    auto candidate = std::dynamic_pointer_cast<mrpt::obs::CObservationPointCloud>(kitti.getAsObservation(i));
+    if (candidate) pcObs.push_back(candidate);
+  }
+  ASSERT_GE_(pcObs.size(), 2UL);
+  auto obs1 = pcObs.front();
+  auto obs2 = pcObs.back();  // last scan ~ third scan in original
 
   ASSERT_(obs1);
   ASSERT_(obs2);

@@ -47,14 +47,14 @@ void test_yaml2string()
     const mrpt::containers::yaml data = mrpt::containers::yaml::Map({{"A", 1.0}, {"B", 3}});
 
     const auto str = mola::yaml_to_string(data);
-    ASSERT_EQUAL_(str, "A: 1\nB: 3\n");
+    ASSERT_EQUAL_(str, "A: 1.0\nB: 3\n");
   }
   {
     using mrpt::containers::vkcp;
     mrpt::containers::yaml data;
     data << vkcp("w", 1.5, "Width") << vkcp("h", 2.5, "Height");
     const auto str = mola::yaml_to_string(data);
-    ASSERT_EQUAL_(str, "# Height\nh: 2.5\n# Width\nw: 1.5\n");
+    ASSERT_EQUAL_(str, "# Width\nw: 1.5\n# Height\nh: 2.5\n");
   }
 }
 

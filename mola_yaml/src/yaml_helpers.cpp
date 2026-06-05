@@ -372,6 +372,7 @@ void recursiveProcessIncludes(yaml::node_t& n, const mola::YAMLParseOptions& opt
 {
   if (n.isScalar())
   {
+    if (n.isNullNode()) return;  // null scalar (e.g. yaml "~"): nothing to expand
     const std::string text = n.as<std::string>();
 
     const auto tokenStart = text.find("$include{");
