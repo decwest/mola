@@ -29,7 +29,7 @@ if(mrpt_libros_bridge_DIR)
   get_filename_component(_mrpt_bridge_root "${_mrpt_bridge_root}" DIRECTORY)
   set(mrpt-ros2bridge_DIR "${_mrpt_bridge_root}/lib/cmake/mrpt-ros2bridge" CACHE PATH "" FORCE)
 endif()
-find_package(mrpt-ros2bridge REQUIRED)  # for mrpt::ros2bridge alias
+find_package(mrpt_libros_bridge REQUIRED)  # for mrpt::ros2bridge alias
 
 # MOLA core dependencies:
 # MOLA CMake scripts: "mola_xxx()"

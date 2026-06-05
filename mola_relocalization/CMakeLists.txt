@@ -20,6 +20,7 @@ find_package(mola_common REQUIRED)
 find_package(mrpt_obs REQUIRED)
 find_package(mrpt_maps REQUIRED)
 find_package(mrpt_slam REQUIRED)
+find_package(mrpt_gui REQUIRED)
 find_package(mp2p_icp REQUIRED)
 find_package(mola_pose_list REQUIRED)
 
@@ -41,7 +42,7 @@ mola_add_library(
     mola::mp2p_icp
     mola::mola_pose_list
 #  PRIVATE_LINK_LIBRARIES
-#    mrpt::obs
+#    mrpt::mrpt_obs
   CMAKE_DEPENDENCIES
     mola_common
     mp2p_icp

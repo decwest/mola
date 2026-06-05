@@ -19,42 +19,36 @@
 
 #include <mola_kernel/pretty_print_exception.h>
 #include <mola_yaml/yaml_helpers.h>
-#include <mrpt/3rdparty/tclap/CmdLine.h>
+#include <CLI/CLI.hpp>
 #include <mrpt/containers/yaml.h>
 #include <mrpt/core/exceptions.h>
 #include <mrpt/system/filesystem.h>
 
 #include <iostream>
 
-// Declare supported cli switches ===========
-static TCLAP::CmdLine   cmd("mola-yaml-parser");
-static TCLAP::SwitchArg arg_no_includes(
-    "", "no-includes", "Disables solving YAML `$include{}`s (Default: NO)", cmd);
-static TCLAP::SwitchArg arg_no_cmd_runs(
-    "", "no-cmd-runs", "Disables solving YAML `$(cmd)`s (Default: NO)", cmd);
-static TCLAP::SwitchArg arg_no_env_vars(
-    "", "no-env-vars", "Disables solving YAML `${xxx}`s (Default: NO)", cmd);
-static TCLAP::UnlabeledValueArg<std::string> arg_input_files(
-    "YAML_file", "Input YAML file (required) (*.yml)", true, "params.yml", "YAML files", cmd);
-
 int main(int argc, char** argv)
 {
   try
   {
-    // Parse arguments:
-    if (!cmd.parse(argc, argv)) return 1;  // should exit.
+    CLI::App app{"mola-yaml-parser"};
 
-    const auto filName = arg_input_files.getValue();
+    std::string inputFile;
+    app.add_option("YAML_file", inputFile, "Input YAML file (required) (*.yml)")->required();
 
-    // MOLA-specific parsing:
+    bool noIncludes = false, noCmdRuns = false, noEnvVars = false;
+    app.add_flag("--no-includes", noIncludes, "Disables solving YAML `$include{}`s");
+    app.add_flag("--no-cmd-runs", noCmdRuns, "Disables solving YAML `$(cmd)`s");
+    app.add_flag("--no-env-vars", noEnvVars, "Disables solving YAML `${xxx}`s");
+
+    CLI11_PARSE(app, argc, argv);
+
     mola::YAMLParseOptions options;
-    if (arg_no_includes.isSet()) options.doIncludes = false;
-    if (arg_no_cmd_runs.isSet()) options.doCmdRuns = false;
-    if (arg_no_env_vars.isSet()) options.doEnvVars = false;
+    if (noIncludes) options.doIncludes = false;
+    if (noCmdRuns) options.doCmdRuns = false;
+    if (noEnvVars) options.doEnvVars = false;
 
-    auto d = mola::load_yaml_file(filName);
+    auto d = mola::load_yaml_file(inputFile);
 
-    // Dump output:
     d.printAsYAML(std::cout);
     std::cout << "\n";
 
