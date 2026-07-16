@@ -406,6 +406,16 @@ void MolaLauncherApp::spin()
   }
   MRPT_LOG_INFO("Main SLAM/localization loop ended.");
 
+  // Exceptions cannot propagate directly across std::thread boundaries.
+  // Surface the first module failure to mola-cli so it returns non-zero
+  // instead of reporting a failed dataset/module run as successful.
+  std::exception_ptr threadException;
+  {
+    const std::lock_guard<std::mutex> lock(thread_exception_mtx_);
+    threadException = first_thread_exception_;
+  }
+  if (threadException) std::rethrow_exception(threadException);
+
   MRPT_TRY_END
 }
 
@@ -472,6 +482,10 @@ void MolaLauncherApp::executor_thread(InfoPerRunningThread& rds)
   }
   catch (const std::exception& e)
   {
+    {
+      const std::lock_guard<std::mutex> lock(thread_exception_mtx_);
+      if (!first_thread_exception_) first_thread_exception_ = std::current_exception();
+    }
     MRPT_LOG_ERROR_STREAM(
         "Error: Will shutdown since thread for module named `" << rds.name
                                                                << "` ended due to an exception:\n"
