@@ -406,6 +406,12 @@ void MolaLauncherApp::spin()
   }
   MRPT_LOG_INFO("Main SLAM/localization loop ended.");
 
+  // Join every executor before inspecting the retained exception. Besides
+  // preserving the launcher's ordered shutdown, this also captures failures
+  // raised by a module's onQuit() after another shutdown source ended the
+  // main loop.
+  this->shutdown();
+
   // Exceptions cannot propagate directly across std::thread boundaries.
   // Surface the first module failure to mola-cli so it returns non-zero
   // instead of reporting a failed dataset/module run as successful.
