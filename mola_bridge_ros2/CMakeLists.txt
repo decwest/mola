@@ -90,8 +90,7 @@ ament_export_dependencies()
 #ament_export_targets(export_${PROJECT_NAME})
 
 if(BUILD_TESTING)
-  #find_package(ament_cmake_gtest REQUIRED)
-  #ament_add_gtest(${PROJECT_NAME}-test test/test_xxx.cpp)
+  add_subdirectory(tests)
 
   find_package(ament_lint_auto REQUIRED)
 
@@ -105,5 +104,4 @@ if(BUILD_TESTING)
 endif()
 
 ament_package()
-
 

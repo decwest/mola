@@ -816,6 +816,7 @@ void BridgeROS2::callbackOnImu(
   auto obs = mrpt::obs::CObservationIMU::Create();
   mrpt::ros2bridge::fromROS(o, *obs);
 
+  obs->timestamp   = mrpt::ros2bridge::fromROS(o.header.stamp);
   obs->sensorPose  = sensorPose;
   obs->sensorLabel = outSensorLabel;
 
@@ -862,6 +863,7 @@ void BridgeROS2::callbackOnNavSatFix(
   auto obs = mrpt::obs::CObservationGPS::Create();
   mrpt::ros2bridge::fromROS(o, *obs);
 
+  obs->timestamp   = mrpt::ros2bridge::fromROS(o.header.stamp);
   obs->sensorPose  = sensorPose;
   obs->sensorLabel = outSensorLabel;
 
@@ -913,6 +915,7 @@ void BridgeROS2::callbackOnGpsMsg(
   THROW_EXCEPTION("Using gps_msgs requires mrpt_ros_bridge>=3.3.0");
 #endif
 
+  obs->timestamp   = mrpt::ros2bridge::fromROS(o.header.stamp);
   obs->sensorPose  = sensorPose;
   obs->sensorLabel = outSensorLabel;
 
