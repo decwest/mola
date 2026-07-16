@@ -57,6 +57,23 @@ target_compile_definitions(${PROJECT_NAME}
 # apps:
 add_subdirectory(apps)
 
+if(BUILD_TESTING)
+  mola_add_executable(
+    TARGET test-module-thread-exception
+    SOURCES tests/test-module-thread-exception.cpp
+    LINK_LIBRARIES
+      mola::mola_launcher
+      mola::mola_kernel
+      mrpt::core
+  )
+  add_test(
+    NAME module-thread-exception
+    COMMAND ${CMAKE_COMMAND} -E env --unset=__GLX_VENDOR_LIBRARY_NAME
+      $<TARGET_FILE:test-module-thread-exception>
+  )
+  set_tests_properties(module-thread-exception PROPERTIES TIMEOUT 10)
+endif()
+
 
 # -----------------------------------------------------------------------------
 #  ROS2

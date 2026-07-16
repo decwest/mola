@@ -25,8 +25,10 @@
 
 #include <atomic>
 #include <condition_variable>
+#include <exception>
 #include <map>
 #include <memory>
+#include <mutex>
 #include <thread>
 #include <vector>
 
@@ -202,6 +204,12 @@ class MolaLauncherApp : public mrpt::system::COutputLogger
   std::atomic_bool threads_must_end_{false};
   std::thread::id  spin_thread_id_;
   std::atomic_bool spin_is_running_{false};
+
+  /** First exception raised by a module executor thread. executor_thread()
+   * cannot throw across the std::thread boundary, so spin() rethrows this on
+   * the caller thread after commanding a clean shutdown. */
+  std::mutex         thread_exception_mtx_;
+  std::exception_ptr first_thread_exception_;
 
   /** Paths to search for libraries (libmola-xxx.{so,dll}).
    * Used in setup(), can be added to via addPathModuleLibs() */
